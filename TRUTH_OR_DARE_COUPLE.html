@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUTH OR DARE COUPLE 💗</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#ffd6f5,#dbeafe,#c7f0ff);overflow:hidden}
+.container{width:90%;max-width:700px;text-align:center;z-index:2}
+.card{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:30px;padding:40px;box-shadow:0 15px 40px rgba(0,0,0,.1)}
+h1{color:#ff69b4;margin-bottom:10px;font-size:2.3rem}
+.subtitle{color:#6b7280;margin-bottom:35px;line-height:1.8}
+.buttons{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+button{border:none;padding:18px 40px;border-radius:20px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:.3s}
+.truth{background:#ff8ecf;color:#fff}
+.dare{background:#7dd3fc;color:#fff}
+button:hover{transform:translateY(-5px) scale(1.05)}
+.result{margin-top:30px;min-height:120px;display:flex;align-items:center;justify-content:center}
+.result-box{background:#fff;padding:25px;border-radius:20px;width:100%;color:#444;font-size:1.1rem}
+.footer{margin-top:20px;color:#9ca3af;font-size:14px}
+.hearts{position:fixed;inset:0;pointer-events:none}
+.heart{position:absolute;font-size:20px;animation:float 8s linear infinite}
+@keyframes float{from{transform:translateY(100vh);opacity:0}20%{opacity:1}to{transform:translateY(-100px);opacity:0}}
+</style>
+</head>
+<body>
+<div class="hearts"></div>
+<div class="container">
+<div class="card">
+<h1>💗 TRUTH OR DARE COUPLE 💙</h1>
+<p class="subtitle">Halo sayangg, ayo kita mainn! ✨<br>Pilih Truth atau Dare dan lihat kejutan apa yang menanti kita hari ini 💗</p>
+<div class="buttons">
+<button class="truth" onclick="getTruth()">💗 TRUTH</button>
+<button class="dare" onclick="getDare()">💙 DARE</button>
+</div>
+<div class="result"><div class="result-box" id="result">Klik salah satu tombol dulu yaa ✨</div></div>
+<div class="footer">Made with 💗 for us</div>
+</div>
+</div>
+<script>
+const truths=["Hal random apa dari aku yang ternyata paling kamu suka?","Chat aku yang paling kamu inget sampe sekarang?","Menurut kamu kita lebih chaos, sweet, atau awkward?","Satu kata buat describe hubungan kita sekarang?","Apa kebiasaan aku yang udah mulai nular ke kamu?","Pernah overthinking soal kita? karena apa?","Kalau bisa repeat satu hari chattingan kita, mau yang mana?","Hal yang paling bikin kamu betah sama aku?","Apa yang pengen kita perbaiki pelan-pelan?","Apa yang bikin hubungan terasa ringan buat kamu?"];
+const dares=["Spam 5 foto random dari gallery tanpa pilih-pilih lama.","Buat pickup line absurd khusus buat aku.","Post note yang vibes-nya nyindir aku tanpa nyebut nama.","Ceritain aku pakai 3 emoji doang.","Kasih aku lagu yang paling menggambarkan aku menurut kamu.","Recreate first chat vibes kita tapi versi sekarang.","Buat first impression kamu ke aku pas awal kenal? Wajib jujur.","Spill momen-momen paling 'ih lucu juga ya kita' menurut kamu kapan?","Pakai identitas aku dan bersikaplah selayaknya aku selama 3 jam!","Kirim screenshot playlist/chat paling random di hp kamu."];
+function getTruth(){document.getElementById("result").innerHTML="<b style='color:#ff69b4'>💗 TRUTH</b><br><br>"+truths[Math.floor(Math.random()*truths.length)]}
+function getDare(){document.getElementById("result").innerHTML="<b style='color:#38bdf8'>💙 DARE</b><br><br>"+dares[Math.floor(Math.random()*dares.length)]}
+const heartsContainer=document.querySelector('.hearts');
+setInterval(()=>{const h=document.createElement('div');h.classList.add('heart');h.innerHTML=['💗','💙','✨','💕'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'%';heartsContainer.appendChild(h);setTimeout(()=>h.remove(),8000)},700);
+</script>
+</body>
+</html>
